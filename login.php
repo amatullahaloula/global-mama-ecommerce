@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $stmt = $pdo->prepare("
             SELECT id, full_name, email, password, role
-            FROM users
+            FROM users_final
             WHERE email = ?
             LIMIT 1
         ");

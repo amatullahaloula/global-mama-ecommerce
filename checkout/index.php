@@ -27,7 +27,7 @@ function getCartProducts($pdo, $cart)
 
     $stmt = $pdo->prepare("
         SELECT *
-        FROM products
+        FROM products_final
         WHERE id IN ($placeholders)
         AND status = 'active'
     ");
@@ -167,7 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $stmt = $pdo->prepare("
                     SELECT *
-                    FROM products
+                    FROM products_final
                     WHERE id IN ($placeholders)
                     AND status = 'active'
                     FOR UPDATE
@@ -207,7 +207,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     $userStmt = $pdo->prepare("
                         SELECT id
-                        FROM users
+                        FROM users_final
                         WHERE id = ?
                         AND role = 'customer'
                     ");
@@ -222,7 +222,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 $stmt = $pdo->prepare("
-                    INSERT INTO addresses
+                    INSERT INTO addresses_final
                     (
                         user_id,
                         customer_name,
@@ -248,7 +248,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $addressId = $pdo->lastInsertId();
 
                 $stmt = $pdo->prepare("
-                    INSERT INTO orders
+                    INSERT INTO orders_final
                     (
                         user_id,
                         address_id,
@@ -273,7 +273,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $orderId = $pdo->lastInsertId();
 
                 $itemStmt = $pdo->prepare("
-                    INSERT INTO order_items
+                    INSERT INTO order_items_final
                     (
                         order_id,
                         product_id,
@@ -300,7 +300,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 if ($paymentMethod === 'cod') {
 
                     $stockStmt = $pdo->prepare("
-                        UPDATE products
+                        UPDATE products_final
                         SET stock_quantity = stock_quantity - ?
                         WHERE id = ?
                         AND stock_quantity >= ?
@@ -336,7 +336,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 $stmt = $pdo->prepare("
-                    INSERT INTO payments
+                    INSERT INTO payments_final
                     (
                         order_id,
                         payment_reference,
@@ -430,7 +430,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ) {
                     try {
                         $failedStmt = $pdo->prepare("
-                            UPDATE payments
+                            UPDATE payments_final
                             SET payment_status = 'failed'
                             WHERE order_id = ?
                             AND payment_reference = ?

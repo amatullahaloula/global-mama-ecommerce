@@ -5,11 +5,11 @@ require_once __DIR__ . '/../config/database.php';
 
 // Get all active products and their categories
 $stmt = $pdo->query("
-    SELECT products.*, categories.name AS category_name
-    FROM products
-    LEFT JOIN categories ON products.category_id = categories.id
-    WHERE products.status = 'active'
-    ORDER BY products.created_at DESC
+    SELECT products_final.*, categories_final.name AS category_name
+    FROM products_final
+    LEFT JOIN categories_final ON products_final.category_id = categories_final.id
+    WHERE products_final.status = 'active'
+    ORDER BY products_final.created_at DESC
 ");
 
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);

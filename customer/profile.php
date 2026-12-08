@@ -16,7 +16,7 @@ if (empty($_SESSION['csrf_token'])) {
 // Get the customer's current information
 $stmt = $pdo->prepare("
     SELECT full_name, email, phone
-    FROM users
+    FROM users_final
     WHERE id = ?
 ");
 $stmt->execute([$userId]);
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Check whether another customer already uses this email
             $stmt = $pdo->prepare("
-                SELECT id FROM users
+                SELECT id FROM users_final
                 WHERE email = ? AND id != ?
             ");
             $stmt->execute([$email, $userId]);
@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Update customer information
                 $stmt = $pdo->prepare("
-                    UPDATE users
+                    UPDATE users_final
                     SET full_name = ?, email = ?, phone = ?
                     WHERE id = ?
                 ");

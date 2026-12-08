@@ -16,16 +16,16 @@ $stmt = $pdo->query("
         u.created_at,
         (
             SELECT COUNT(*)
-            FROM orders o
+            FROM orders_final o
             WHERE o.user_id = u.id
         ) AS total_orders,
         (
             SELECT COALESCE(SUM(o.total_amount), 0)
-            FROM orders o
+            FROM orders_final o
             WHERE o.user_id = u.id
               AND o.order_status != 'cancelled'
         ) AS order_value
-    FROM users u
+    FROM users_final u
     WHERE u.role = 'customer'
     ORDER BY u.created_at DESC
 ");

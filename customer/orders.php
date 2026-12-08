@@ -18,8 +18,8 @@ $stmt = $pdo->prepare("
         o.created_at,
         p.payment_method,
         p.payment_status
-    FROM orders o
-    LEFT JOIN payments p ON o.id = p.order_id
+    FROM orders_final o
+    LEFT JOIN payments_final p ON o.id = p.order_id
     WHERE o.user_id = ?
     ORDER BY o.created_at DESC
 ");
@@ -249,7 +249,7 @@ $statuses = [
                 <?php
                 $itemStmt = $pdo->prepare("
                     SELECT product_name, quantity, unit_price
-                    FROM order_items
+                    FROM order_items_final
                     WHERE order_id = ?
                 ");
 

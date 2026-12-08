@@ -5,28 +5,28 @@ require_once __DIR__ . '/../config/database.php';
 
 // Count products
 $productCount = $pdo->query("
-    SELECT COUNT(*) FROM products
+    SELECT COUNT(*) FROM products_final
 ")->fetchColumn();
 
 // Count customers
 $customerCount = $pdo->query("
-    SELECT COUNT(*) FROM users WHERE role = 'customer'
+    SELECT COUNT(*) FROM users_final WHERE role = 'customer'
 ")->fetchColumn();
 
 // Count orders
 $orderCount = $pdo->query("
-    SELECT COUNT(*) FROM orders
+    SELECT COUNT(*) FROM orders_final
 ")->fetchColumn();
 
 // Count pending orders
 $pendingCount = $pdo->query("
-    SELECT COUNT(*) FROM orders WHERE order_status = 'pending'
+    SELECT COUNT(*) FROM orders_final WHERE order_status = 'pending'
 ")->fetchColumn();
 
 // Calculate confirmed payments
 $totalSales = $pdo->query("
     SELECT COALESCE(SUM(amount), 0)
-    FROM payments
+    FROM payments_final
     WHERE payment_status = 'successful'
 ")->fetchColumn();
 
@@ -34,7 +34,7 @@ $totalSales = $pdo->query("
 $orderQuery = $pdo->query("
     SELECT id, customer_name, customer_email,
            total_amount, order_status, created_at
-    FROM orders
+    FROM orders_final
     ORDER BY created_at DESC
     LIMIT 10
 ");

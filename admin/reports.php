@@ -15,13 +15,13 @@ $orderStats = $pdo->query("
         SUM(order_status = 'pending') AS pending_orders,
         SUM(order_status = 'delivered') AS delivered_orders,
         SUM(order_status = 'cancelled') AS cancelled_orders
-    FROM orders
+    FROM orders_final
 ")->fetch(PDO::FETCH_ASSOC);
 
 // Revenue from successful payments only
 $revenue = $pdo->query("
     SELECT COALESCE(SUM(amount), 0)
-    FROM payments
+    FROM payments_final
     WHERE payment_status = 'successful'
 ")->fetchColumn();
 
@@ -30,7 +30,7 @@ $monthlySales = $pdo->query("
     SELECT
         DATE_FORMAT(created_at, '%Y-%m') AS sales_month,
         SUM(amount) AS monthly_revenue
-    FROM payments
+    FROM payments_final
     WHERE payment_status = 'successful'
       AND created_at >= DATE_SUB(CURDATE(), INTERVAL 11 MONTH)
     GROUP BY DATE_FORMAT(created_at, '%Y-%m')
@@ -47,8 +47,8 @@ $recentPayments = $pdo->query("
         p.payment_status,
         p.created_at,
         o.customer_name
-    FROM payments p
-    LEFT JOIN orders o ON p.order_id = o.id
+    FROM payments_final p
+    LEFT JOIN orders_final o ON p.order_id = o.id
     ORDER BY p.created_at DESC
     LIMIT 10
 ")->fetchAll(PDO::FETCH_ASSOC);

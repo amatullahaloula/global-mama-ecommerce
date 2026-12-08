@@ -81,17 +81,17 @@ if ($reference === '' || !preg_match('/^[A-Za-z0-9\-]+$/', $reference)) {
 
         $stmt = $pdo->prepare("
             SELECT
-                payments.id AS payment_id,
-                payments.order_id,
-                payments.payment_reference,
-                payments.amount,
-                payments.payment_status,
-                orders.customer_email
-            FROM payments
-            INNER JOIN orders
-                ON orders.id = payments.order_id
-            WHERE payments.payment_reference = ?
-            AND payments.payment_method = 'Paystack'
+                payments_final.id AS payment_id,
+                payments_final.order_id,
+                payments_final.payment_reference,
+                payments_final.amount,
+                payments_final.payment_status,
+                orders_final.customer_email
+            FROM payments_final
+            INNER JOIN orders_final
+                ON orders_final.id = payments_final.order_id
+            WHERE payments_final.payment_reference = ?
+            AND payments_final.payment_method = 'Paystack'
             LIMIT 1
         ");
 
@@ -132,7 +132,7 @@ if ($reference === '' || !preg_match('/^[A-Za-z0-9\-]+$/', $reference)) {
         if (($transaction['status'] ?? '') !== 'success') {
 
             $stmt = $pdo->prepare("
-                UPDATE payments
+                UPDATE payments_final
                 SET payment_status = 'failed'
                 WHERE id = ?
                 AND payment_status = 'pending'
@@ -157,12 +157,12 @@ if ($reference === '' || !preg_match('/^[A-Za-z0-9\-]+$/', $reference)) {
 
             $stmt = $pdo->prepare("
                 SELECT
-                    payments.id AS payment_id,
-                    payments.order_id,
-                    payments.payment_status,
-                    payments.amount
-                FROM payments
-                WHERE payments.payment_reference = ?
+                    payments_final.id AS payment_id,
+                    payments_final.order_id,
+                    payments_final.payment_status,
+                    payments_final.amount
+                FROM payments_final
+                WHERE payments_final.payment_reference = ?
                 FOR UPDATE
             ");
 
@@ -197,7 +197,7 @@ if ($reference === '' || !preg_match('/^[A-Za-z0-9\-]+$/', $reference)) {
 
             $itemStmt = $pdo->prepare("
                 SELECT product_id, product_name, quantity
-                FROM order_items
+                FROM order_items_final
                 WHERE order_id = ?
             ");
 
@@ -210,7 +210,7 @@ if ($reference === '' || !preg_match('/^[A-Za-z0-9\-]+$/', $reference)) {
 
             $productStmt = $pdo->prepare("
                 SELECT id, stock_quantity, status
-                FROM products
+                FROM products_final
                 WHERE id = ?
                 FOR UPDATE
             ");
@@ -235,7 +235,7 @@ if ($reference === '' || !preg_match('/^[A-Za-z0-9\-]+$/', $reference)) {
             if ($stockProblem) {
 
                 $stmt = $pdo->prepare("
-                    UPDATE payments
+                    UPDATE payments_final
                     SET payment_status = 'successful'
                     WHERE id = ?
                 ");
@@ -243,7 +243,7 @@ if ($reference === '' || !preg_match('/^[A-Za-z0-9\-]+$/', $reference)) {
                 $stmt->execute([$lockedPayment['payment_id']]);
 
                 $stmt = $pdo->prepare("
-                    UPDATE orders
+                    UPDATE orders_final
                     SET order_status = 'stock_issue'
                     WHERE id = ?
                 ");
@@ -261,7 +261,7 @@ if ($reference === '' || !preg_match('/^[A-Za-z0-9\-]+$/', $reference)) {
             } else {
 
                 $stockUpdate = $pdo->prepare("
-                    UPDATE products
+                    UPDATE products_final
                     SET stock_quantity = stock_quantity - ?
                     WHERE id = ?
                     AND stock_quantity >= ?
@@ -285,7 +285,7 @@ if ($reference === '' || !preg_match('/^[A-Za-z0-9\-]+$/', $reference)) {
                 }
 
                 $stmt = $pdo->prepare("
-                    UPDATE payments
+                    UPDATE payments_final
                     SET payment_status = 'successful'
                     WHERE id = ?
                 ");
@@ -293,7 +293,7 @@ if ($reference === '' || !preg_match('/^[A-Za-z0-9\-]+$/', $reference)) {
                 $stmt->execute([$lockedPayment['payment_id']]);
 
                 $stmt = $pdo->prepare("
-                    UPDATE orders
+                    UPDATE orders_final
                     SET order_status = 'processing'
                     WHERE id = ?
                 ");

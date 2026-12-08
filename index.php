@@ -5,19 +5,19 @@ require_once __DIR__ . '/config/database.php';
 
 // Get all product categories
 $categoryQuery = $pdo->query(
-    "SELECT * FROM categories ORDER BY name ASC"
+    "SELECT * FROM categories_final ORDER BY name ASC"
 );
 $categories = $categoryQuery->fetchAll();
 
 // Get available products
 $productQuery = $pdo->query(
-    "SELECT products.*, categories.name AS category_name
-     FROM products
-     LEFT JOIN categories
-     ON products.category_id = categories.id
-     WHERE products.status = 'active'
-     AND products.stock_quantity > 0
-     ORDER BY products.created_at DESC
+    "SELECT products_final.*, categories_final.name AS category_name
+     FROM products_final
+     LEFT JOIN categories_final
+     ON products_final.category_id = categories_final.id
+     WHERE products_final.status = 'active'
+     AND products_final.stock_quantity > 0
+     ORDER BY products_final.created_at DESC
      LIMIT 6"
 );
 $products = $productQuery->fetchAll();

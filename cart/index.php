@@ -74,7 +74,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $stmt = $pdo->prepare("
                     SELECT stock_quantity
-                    FROM products
+                    FROM products_final
                     WHERE id = ? AND status = 'active'
                 ");
 
@@ -122,7 +122,7 @@ if (!empty($_SESSION['cart'])) {
 
     $stmt = $pdo->prepare("
         SELECT *
-        FROM products
+        FROM products_final
         WHERE id IN ($placeholders)
         AND status = 'active'
     ");

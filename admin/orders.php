@@ -56,7 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 // Check whether the order exists
                 $checkStmt = $pdo->prepare(
-                    "SELECT id FROM orders WHERE id = ?"
+                    "SELECT id FROM orders_final WHERE id = ?"
                 );
 
                 $checkStmt->execute([$orderId]);
@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     // Update the order status
                     $stmt = $pdo->prepare(
-                        "UPDATE orders SET order_status = ?
+                        "UPDATE orders_final SET order_status = ?
                          WHERE id = ?"
                     );
 
@@ -105,9 +105,9 @@ $stmt = $pdo->query("
         a.country,
         p.payment_method,
         p.payment_status
-    FROM orders o
-    LEFT JOIN addresses a ON o.address_id = a.id
-    LEFT JOIN payments p ON o.id = p.order_id
+    FROM orders_final o
+    LEFT JOIN addresses_final a ON o.address_id = a.id
+    LEFT JOIN payments_final p ON o.id = p.order_id
     ORDER BY o.created_at DESC
 ");
 
@@ -525,7 +525,7 @@ $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <?php
                 $itemStmt = $pdo->prepare("
                     SELECT product_name, quantity, unit_price
-                    FROM order_items
+                    FROM order_items_final
                     WHERE order_id = ?
                 ");
 

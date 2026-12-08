@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     if ($action === 'add') {
 
                         $stmt = $pdo->prepare("
-                            INSERT INTO categories (name, description)
+                            INSERT INTO categories_final (name, description)
                             VALUES (?, ?)
                         ");
 
@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         } else {
 
                             $stmt = $pdo->prepare("
-                                UPDATE categories
+                                UPDATE categories_final
                                 SET name = ?, description = ?
                                 WHERE id = ?
                             ");
@@ -96,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     // Prevent deleting categories that contain products
                     $check = $pdo->prepare("
                         SELECT COUNT(*)
-                        FROM products
+                        FROM products_final
                         WHERE category_id = ?
                     ");
 
@@ -109,7 +109,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     } else {
 
                         $stmt = $pdo->prepare("
-                            DELETE FROM categories
+                            DELETE FROM categories_final
                             WHERE id = ?
                         ");
 
@@ -134,7 +134,7 @@ if (isset($_GET['edit'])) {
     if ($editId) {
         $stmt = $pdo->prepare("
             SELECT *
-            FROM categories
+            FROM categories_final
             WHERE id = ?
         ");
 
@@ -151,8 +151,8 @@ $stmt = $pdo->query("
         c.description,
         c.created_at,
         COUNT(p.id) AS product_count
-    FROM categories c
-    LEFT JOIN products p ON c.id = p.category_id
+    FROM categories_final c
+    LEFT JOIN products_final p ON c.id = p.category_id
     GROUP BY c.id, c.name, c.description, c.created_at
     ORDER BY c.id DESC
 ");

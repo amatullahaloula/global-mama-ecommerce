@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
 
             $checkEmail = $pdo->prepare(
-                "SELECT id FROM users WHERE email = ? LIMIT 1"
+                "SELECT id FROM users_final WHERE email = ? LIMIT 1"
             );
 
             $checkEmail->execute([$email]);
@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 );
 
                 $stmt = $pdo->prepare("
-                    INSERT INTO users
+                    INSERT INTO users_final
                     (full_name, email, phone, password, role)
                     VALUES (?, ?, ?, ?, 'customer')
                 ");

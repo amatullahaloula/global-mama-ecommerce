@@ -24,8 +24,8 @@ $stmt = $pdo->prepare("
         a.city,
         a.region,
         a.country
-    FROM orders o
-    LEFT JOIN addresses a ON o.address_id = a.id
+    FROM orders_final o
+    LEFT JOIN addresses_final a ON o.address_id = a.id
     WHERE o.id = ? AND o.user_id = ?
 ");
 
@@ -40,7 +40,7 @@ if (!$order) {
 // Get products in this order
 $stmt = $pdo->prepare("
     SELECT product_name, quantity, unit_price
-    FROM order_items
+    FROM order_items_final
     WHERE order_id = ?
 ");
 $stmt->execute([$orderId]);
@@ -49,7 +49,7 @@ $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
 // Get payment information
 $stmt = $pdo->prepare("
     SELECT payment_method, payment_status, payment_reference
-    FROM payments
+    FROM payments_final
     WHERE order_id = ?
     ORDER BY id DESC
     LIMIT 1

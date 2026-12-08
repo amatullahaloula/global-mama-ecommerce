@@ -94,7 +94,7 @@ function imageIsUsedByAnotherProduct($pdo, $image, $excludeId = 0)
 
     $stmt = $pdo->prepare("
         SELECT COUNT(*)
-        FROM products
+        FROM products_final
         WHERE image = ? AND id != ?
     ");
 
@@ -110,7 +110,7 @@ if (isset($_GET['edit'])) {
     $editId = filter_input(INPUT_GET, 'edit', FILTER_VALIDATE_INT);
 
     if ($editId) {
-        $stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
+        $stmt = $pdo->prepare("SELECT * FROM products_final WHERE id = ?");
         $stmt->execute([$editId]);
         $editingProduct = $stmt->fetch(PDO::FETCH_ASSOC);
     }
@@ -157,7 +157,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     throw new Exception("Please select a valid category.");
                 }
 
-                $check = $pdo->prepare("SELECT id FROM categories WHERE id = ?");
+                $check = $pdo->prepare("SELECT id FROM categories_final WHERE id = ?");
                 $check->execute([$categoryId]);
 
                 if (!$check->fetch()) {
@@ -185,7 +185,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 $stmt = $pdo->prepare("
-                    INSERT INTO products
+                    INSERT INTO products_final
                     (category_id, name, description, price,
                      stock_quantity, image, status)
                     VALUES (?, ?, ?, ?, ?, ?, ?)
@@ -214,7 +214,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     throw new Exception("Invalid product.");
                 }
 
-                $stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
+                $stmt = $pdo->prepare("SELECT * FROM products_final WHERE id = ?");
                 $stmt->execute([$productId]);
                 $oldProduct = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -225,7 +225,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $imageToSave = $newImage ?? $oldProduct['image'];
 
                 $stmt = $pdo->prepare("
-                    UPDATE products
+                    UPDATE products_final
                     SET category_id = ?, name = ?, description = ?,
                         price = ?, stock_quantity = ?, image = ?, status = ?
                     WHERE id = ?
@@ -268,7 +268,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new Exception("Invalid product.");
             }
 
-            $stmt = $pdo->prepare("SELECT * FROM products WHERE id = ?");
+            $stmt = $pdo->prepare("SELECT * FROM products_final WHERE id = ?");
             $stmt->execute([$productId]);
             $product = $stmt->fetch(PDO::FETCH_ASSOC);
 
@@ -278,7 +278,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Delete product.
             // The foreign key changes old order_items.product_id to NULL.
-            $stmt = $pdo->prepare("DELETE FROM products WHERE id = ?");
+            $stmt = $pdo->prepare("DELETE FROM products_final WHERE id = ?");
             $stmt->execute([$productId]);
 
             // Delete image only if no other product uses it.
@@ -308,15 +308,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 // Get categories
 $categories = $pdo->query("
-    SELECT * FROM categories ORDER BY name ASC
+    SELECT * FROM categories_final ORDER BY name ASC
 ")->fetchAll(PDO::FETCH_ASSOC);
 
 // Get all products
 $products = $pdo->query("
-    SELECT products.*, categories.name AS category_name
-    FROM products
-    LEFT JOIN categories ON products.category_id = categories.id
-    ORDER BY products.created_at DESC
+    SELECT products_final.*, categories_final.name AS category_name
+    FROM products_final
+    LEFT JOIN categories_final ON products_final.category_id = categories_final.id
+    ORDER BY products_final.created_at DESC
 ")->fetchAll(PDO::FETCH_ASSOC);
 
 if (isset($_GET['edit']) && !$editingProduct && !$error) {
