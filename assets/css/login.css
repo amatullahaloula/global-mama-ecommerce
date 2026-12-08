@@ -1,0 +1,133 @@
+
+/* GLOBAL MAMAS - LOGIN PAGE */
+
+:root {
+    --primary: #790f2d;
+    --primary-dark: #57091f;
+    --secondary: #e0a52f;
+    --dark: #29231f;
+    --light: #fffaf3;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(
+        rgba(87, 9, 31, 0.65),
+        rgba(41, 35, 31, 0.65)
+    ), url("../images/global_mamas_hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    color: var(--dark);
+}
+
+body h1 {
+    color: var(--white);
+    font-family: Georgia, serif;
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+body > p {
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+form {
+    width: 100%;
+    max-width: 420px;
+    background: var(--white);
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+form p {
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd0c4;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+form input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 5px rgba(121, 15, 45, 0.2);
+}
+
+form button {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    background: var(--primary-dark);
+}
+
+body > p a {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+body > p a:hover {
+    text-decoration: underline;
+}
+
+body > p[style*="color:red"] {
+    background: var(--white);
+    color: #c62828 !important;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    max-width: 420px;
+    width: 100%;
+}
+
+@media (max-width: 480px) {
+    body h1 {
+        font-size: 30px;
+    }
+
+    form {
+        padding: 25px 20px;
+    }
+}
