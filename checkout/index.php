@@ -374,7 +374,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $amountInPesewas = (int) round($total * 100);
 
-                $callbackUrl = 'http://localhost/global_mamas/checkout/verify.php';
+                $callbackUrl = '/../checkout/verify.php';
 
                 $response = paystackRequest(
                     'transaction/initialize',
