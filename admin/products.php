@@ -70,7 +70,6 @@ function uploadProductImage($file, $uploadFolder)
     return 'assets/images/products/' . $filename;
 }
 
-// Safely delete local product pictures
 function deleteProductImage($image)
 {
     if (!$image || !str_starts_with($image, 'assets/images/products/')) {
