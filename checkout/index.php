@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 require_once __DIR__ . '/../config/database.php';
@@ -71,8 +70,12 @@ function paystackRequest($endpoint, $secretKey, $data = null)
 
     $result = json_decode($response, true);
 
-    if ($httpCode < 200 || $httpCode >= 300 ||
-        !is_array($result) || empty($result['status'])) {
+    if (
+        $httpCode < 200 ||
+        $httpCode >= 300 ||
+        !is_array($result) ||
+        empty($result['status'])
+    ) {
         throw new Exception('Paystack could not start the payment. Please try again.');
     }
 
@@ -155,7 +158,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     if (!function_exists('curl_init')) {
                         throw new Exception(
-                            'PHP cURL is not enabled. Please check your XAMPP configuration.'
+                            'PHP cURL is not enabled. Please check your PHP configuration.'
                         );
                     }
                 }
@@ -374,7 +377,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $amountInPesewas = (int) round($total * 100);
 
-                $callbackUrl = 'http://localhost/global_mamas/checkout/verify.php';
+                // Build Paystack's callback URL dynamically.
+                $https = (
+                    (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ||
+                    (($_SERVER['SERVER_PORT'] ?? '') == 443)
+                );
+
+                $scheme = $https ? 'https' : 'http';
+
+                $scriptDirectory = rtrim(
+                    dirname($_SERVER['SCRIPT_NAME']),
+                    '/\\'
+                );
+
+                $callbackUrl = $scheme . '://' . $_SERVER['HTTP_HOST']
+                    . $scriptDirectory . '/verify.php';
 
                 $response = paystackRequest(
                     'transaction/initialize',
@@ -441,6 +458,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             $orderId,
                             $paymentReference
                         ]);
+
                     } catch (PDOException $updateError) {
                         error_log($updateError->getMessage());
                     }
