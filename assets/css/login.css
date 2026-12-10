@@ -122,6 +122,34 @@ body > p[style*="color:red"] {
     width: 100%;
 }
 
+
+
+/* SUCCESS MESSAGE */
+.success-message {
+    background: #eaf7ec;
+    color: #24733a;
+    border: 1px solid #c4e4cc;
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin: 15px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* ERROR MESSAGE */
+.error-message {
+    background: #fff0f0;
+    color: #c62828;
+    border: 1px solid #f0caca;
+    padding: 12px 15px;
+    border-radius: 7px;
+    margin: 15px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+
+
 @media (max-width: 480px) {
     body h1 {
         font-size: 30px;

@@ -117,7 +117,7 @@ $products = $productQuery->fetchAll();
                         <?= htmlspecialchars($category['name']) ?>
                     </h3>
 
-                    <p style="padding: 0 18px 18px;">
+                    <p class="category-description">
                         <?= htmlspecialchars($category['description'] ?? '') ?>
                     </p>
 

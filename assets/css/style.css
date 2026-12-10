@@ -468,6 +468,13 @@ td img {
     font-weight: bold;
 }
 
+
+/* Category Description */
+.category-description {
+    padding: 0 18px 18px;
+}
+
+
 /* =====================================================
    DASHBOARD CARDS
    ===================================================== */

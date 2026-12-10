@@ -1,0 +1,1172 @@
+
+/* ==================================================
+   GLOBAL MAMAS - ADMIN STYLESHEET
+   Shared styles + page-specific styles
+================================================== */
+
+
+/* ==================================================
+   1. GENERAL ADMIN LAYOUT
+================================================== */
+
+body {
+    background: var(--light);
+}
+
+.admin-container {
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Shared header appearance */
+
+.admin-header,
+.orders-page .page-header,
+.reports-page .reports-header {
+    background: var(--white);
+    padding: 28px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-left: 5px solid var(--primary);
+}
+
+/* Header layout */
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Shared header text */
+
+.admin-header h1,
+.orders-page .page-header h1,
+.reports-page .reports-header h1 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.admin-header p,
+.orders-page .page-header p,
+.reports-page .reports-header p {
+    color: #777;
+}
+
+
+/* ==================================================
+   2. SHARED ADMIN NAVIGATION
+================================================== */
+
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0 35px;
+}
+
+/* Dashboard navigation links */
+
+.admin-link {
+    display: inline-block;
+    padding: 11px 18px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.admin-link:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.admin-link.secondary {
+    background: var(--secondary);
+    color: var(--dark);
+}
+
+.admin-link.secondary:hover {
+    background: #c58d20;
+}
+
+/* Shared navigation links for other admin pages */
+
+.products-page .admin-nav a,
+.orders-page .admin-nav a,
+.reports-page .admin-nav a {
+    display: inline-block;
+    padding: 11px 17px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.products-page .admin-nav a:hover,
+.products-page .action-button:hover,
+.orders-page .admin-nav a:hover,
+.reports-page .admin-nav a:hover {
+    background: var(--primary-dark);
+}
+
+.products-page .admin-nav .gold-link,
+.orders-page .admin-nav .gold-link,
+.reports-page .admin-nav a.gold-link {
+    background: var(--secondary);
+    color: var(--dark);
+}
+
+.products-page .admin-nav .gold-link:hover,
+.orders-page .admin-nav .gold-link:hover,
+.reports-page .admin-nav a.gold-link:hover {
+    background: #c58d20;
+}
+
+
+/* ==================================================
+   3. SHARED TABLE HELPERS
+================================================== */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+/* Shared table row hover */
+
+.admin-table tbody tr:hover,
+.product-table tbody tr:hover,
+.orders-page .order-items tbody tr:hover,
+.reports-page .report-table tbody tr:hover {
+    background: var(--light);
+}
+
+
+/* ==================================================
+   4. DASHBOARD PAGE
+================================================== */
+
+/* Dashboard heading */
+
+.dashboard-heading {
+    color: var(--dark);
+    margin: 30px 0 18px;
+    font-size: 24px;
+}
+
+/* Dashboard statistics */
+
+.admin-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-bottom: 4px solid var(--secondary);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-card h3 {
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 14px;
+}
+
+.stat-card p {
+    color: var(--primary);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Latest orders section */
+
+.orders-section {
+    background: var(--white);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-top: 20px;
+}
+
+/* Dashboard table */
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    min-width: 750px;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.admin-table th {
+    background: var(--primary);
+    color: white;
+}
+
+/* Dashboard order status */
+
+.status {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.status-success {
+    background: #e1f4e7;
+    color: #277a45;
+}
+
+.status-pending {
+    background: #fff2d6;
+    color: #9a6500;
+}
+
+.status-danger {
+    background: #fde5e5;
+    color: #b33a3a;
+}
+
+.status-default {
+    background: #eee;
+    color: #555;
+}
+
+/* Empty dashboard orders */
+
+.empty-orders {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+}
+
+
+/* ==================================================
+   5. PRODUCT MANAGEMENT PAGE
+================================================== */
+
+/* Product page header and navigation */
+
+.products-page .admin-header {
+    display: block;
+    padding: 25px;
+}
+
+.products-page .admin-nav {
+    margin: 20px 0 30px;
+}
+
+/* Product forms and sections */
+
+.product-form,
+.products-section {
+    background: var(--white);
+    padding: 28px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+
+.product-form h2,
+.products-section h2 {
+    color: var(--primary);
+    margin-bottom: 22px;
+}
+
+.product-form label {
+    display: block;
+    color: var(--dark);
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.product-form input,
+.product-form textarea,
+.product-form select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.product-form input:focus,
+.product-form textarea:focus,
+.product-form select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.product-form button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.product-form button:hover {
+    background: var(--primary-dark);
+}
+
+/* Current product image */
+
+.current-image {
+    margin: 12px 0;
+}
+
+.current-image img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+}
+
+/* Product messages */
+
+.products-page .message {
+    padding: 14px 18px;
+    margin: 18px 0;
+    border-radius: 7px;
+    background: #e1f4e7;
+    color: #277a45;
+}
+
+.products-page .message.error {
+    background: #fde5e5;
+    color: #b33a3a;
+}
+
+/* Product table */
+
+.product-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.product-table th,
+.product-table td {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.product-table th {
+    background: var(--primary);
+    color: white;
+}
+
+.product-table img {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+/* Product action buttons */
+
+.products-page .action-button {
+    display: inline-block;
+    padding: 8px 12px;
+    font-size: 13px;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: 0.3s;
+    border: none;
+    cursor: pointer;
+}
+
+/* Product delete button */
+
+.delete-form {
+    display: inline;
+}
+
+.delete-button {
+    background: #b33a3a;
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.delete-button:hover {
+    background: #8f2525;
+}
+
+/* Product status */
+
+.status-active {
+    color: #277a45;
+    background: #e1f4e7;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-inactive {
+    color: #9a6500;
+    background: #fff2d6;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.empty-products {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+
+/* ==================================================
+   6. ORDER MANAGEMENT PAGE
+================================================== */
+
+/* Orders page layout */
+
+.orders-page .admin-nav {
+    margin: 20px 0 30px;
+}
+
+.orders-page .notice {
+    padding: 14px 18px;
+    border-radius: 7px;
+    margin: 18px 0;
+}
+
+.orders-page .notice.success {
+    background: #e1f4e7;
+    color: #277a45;
+}
+
+.orders-page .notice.error {
+    background: #fde5e5;
+    color: #b33a3a;
+}
+
+.orders-page .orders-heading {
+    color: var(--dark);
+    margin: 25px 0 18px;
+}
+
+/* Individual order cards */
+
+.orders-page .order-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: var(--radius);
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+}
+
+.orders-page .order-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 17px;
+    margin-bottom: 20px;
+}
+
+.orders-page .order-top h3 {
+    margin: 0 0 7px;
+    color: var(--primary);
+}
+
+.orders-page .order-top p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+/* Order details */
+
+.orders-page .details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+.orders-page .details-grid h4 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.orders-page .details-grid p {
+    margin: 7px 0;
+    color: #555;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Order-specific status labels */
+
+.orders-page .status {
+    padding: 7px 12px;
+}
+
+.orders-page .status.pending {
+    background: #fff2d6;
+    color: #9a6500;
+}
+
+.orders-page .status.confirmed {
+    background: #e0e9ff;
+    color: #315a9a;
+}
+
+.orders-page .status.processing {
+    background: #eee5ff;
+    color: #6840a0;
+}
+
+.orders-page .status.shipped {
+    background: #dff2f3;
+    color: #17666a;
+}
+
+.orders-page .status.delivered {
+    background: #e1f4e7;
+    color: #277a45;
+}
+
+.orders-page .status.cancelled {
+    background: #fde5e5;
+    color: #b33a3a;
+}
+
+/* Order items table */
+
+.orders-page .order-items-heading {
+    color: var(--primary);
+    margin: 20px 0 12px;
+}
+
+.orders-page .order-items {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+.orders-page .order-items th,
+.orders-page .order-items td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.orders-page .order-items th {
+    background: var(--primary);
+    color: white;
+}
+
+/* Update order status form */
+
+.orders-page .update-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+.orders-page .update-form label {
+    font-weight: 600;
+    color: var(--dark);
+}
+
+.orders-page .update-form select {
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+}
+
+.orders-page .update-form button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.orders-page .update-form button:hover {
+    background: var(--primary-dark);
+}
+
+/* Empty orders message */
+
+.orders-page .empty-message {
+    background: var(--white);
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.orders-page .empty-message h3 {
+    color: var(--primary);
+}
+
+.orders-page .empty-message p {
+    color: #777;
+}
+
+
+/* ==================================================
+   7. CUSTOMER MANAGEMENT PAGE
+   Original burgundy-and-gold design preserved
+================================================== */
+
+.customers-page {
+    max-width: 1200px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.customers-page .admin-header {
+    margin-bottom: 25px;
+}
+
+.customers-page .admin-header h1 {
+    color: #790f2d;
+    margin: 0;
+}
+
+/* Customer navigation */
+
+.customers-page .admin-nav {
+    margin-bottom: 25px;
+}
+
+.customers-page .admin-nav a {
+    display: inline-block;
+    padding: 10px 14px;
+    background: #fff;
+    color: #790f2d;
+    border: 1px solid #eadbd5;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.customers-page .admin-nav a:hover,
+.customers-page .admin-nav a.active {
+    background: #790f2d;
+    color: #fff;
+}
+
+/* Customer cards */
+
+.customers-page .summary-card,
+.customers-page .table-card {
+    background: #fff;
+    border: 1px solid #eadbd5;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px rgba(41, 35, 31, 0.07);
+}
+
+.customers-page .summary-card {
+    border-left: 5px solid #e0a52f;
+}
+
+.customers-page .summary-card h2 {
+    color: #790f2d;
+    font-size: 30px;
+    margin: 0 0 5px;
+}
+
+.customers-page .summary-card p {
+    margin: 0;
+    color: #6b625d;
+}
+
+.customers-page .table-card h2 {
+    color: #790f2d;
+    margin-top: 0;
+}
+
+/* Customer table */
+
+.customers-page table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.customers-page th,
+.customers-page td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eadbd5;
+}
+
+.customers-page th {
+    background: #790f2d;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.customers-page tbody tr:hover {
+    background: #fffaf3;
+}
+
+.customers-page .customer-name {
+    font-weight: 600;
+    color: #29231f;
+}
+
+.customers-page .order-value {
+    font-weight: 600;
+    color: #790f2d;
+    white-space: nowrap;
+}
+
+.customers-page .empty {
+    text-align: center;
+    padding: 35px 15px;
+    color: #6b625d;
+}
+
+
+/* ==================================================
+   8. CATEGORY MANAGEMENT PAGE
+   Original burgundy-and-gold design preserved
+================================================== */
+
+.categories-page .category-form-card,
+.categories-page .category-table-card {
+    background: #fff;
+    border: 1px solid #eadbd5;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(41, 35, 31, 0.07);
+}
+
+.categories-page .category-form-card h2,
+.categories-page .category-table-card h2 {
+    color: #790f2d;
+    margin-top: 0;
+}
+
+/* Category form */
+
+.categories-page .category-form-group {
+    margin-bottom: 16px;
+}
+
+.categories-page .category-form-group label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: 600;
+    color: #29231f;
+}
+
+.categories-page .category-form-group input,
+.categories-page .category-form-group textarea {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #eadbd5;
+    border-radius: 8px;
+    font: inherit;
+    color: #29231f;
+    background: #fff;
+}
+
+.categories-page .category-form-group input:focus,
+.categories-page .category-form-group textarea:focus {
+    outline: none;
+    border-color: #790f2d;
+    box-shadow: 0 0 0 3px rgba(121, 15, 45, 0.1);
+}
+
+.categories-page .category-form-group textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.categories-page .category-form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.categories-page .category-submit-button {
+    background: #790f2d;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.categories-page .category-submit-button:hover {
+    background: #57091f;
+}
+
+/* Category table */
+
+.categories-page .category-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+}
+
+.categories-page .category-table th,
+.categories-page .category-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eadbd5;
+}
+
+.categories-page .category-table th {
+    background: #790f2d;
+    color: #fff;
+    white-space: nowrap;
+}
+
+.categories-page .category-table tbody tr:hover {
+    background: #fffaf3;
+}
+
+/* Category actions */
+
+.categories-page .category-edit-link {
+    display: inline-block;
+    color: #790f2d;
+    font-weight: 600;
+    text-decoration: none;
+    margin-right: 12px;
+}
+
+.categories-page .category-edit-link:hover {
+    text-decoration: underline;
+}
+
+.categories-page .category-delete-form {
+    display: inline;
+}
+
+.categories-page .category-delete-button {
+    background: #b33a3a;
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.categories-page .category-delete-button:hover {
+    background: #8f2525;
+}
+
+.categories-page .category-cancel-link {
+    color: #6b625d;
+    text-decoration: none;
+}
+
+.categories-page .category-cancel-link:hover {
+    text-decoration: underline;
+}
+
+.categories-page .category-empty {
+    text-align: center;
+    padding: 30px;
+    color: #6b625d;
+}
+
+
+/* ==================================================
+   9. SALES REPORTS PAGE
+================================================== */
+
+.reports-page {
+    background: var(--light);
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.reports-page .admin-nav {
+    margin: 20px 0 30px;
+}
+
+.reports-page .section-heading {
+    color: var(--dark);
+    margin: 28px 0 18px;
+}
+
+/* Report statistics */
+
+.reports-page .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.reports-page .stat-card {
+    background: var(--white);
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border-bottom: 4px solid var(--secondary);
+}
+
+.reports-page .stat-card h3 {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.reports-page .stat-card p {
+    color: var(--primary);
+    font-size: 27px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Report cards */
+
+.reports-page .report-card {
+    background: var(--white);
+    padding: 25px;
+    border-radius: var(--radius);
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.reports-page .report-card h2 {
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+/* Revenue chart */
+
+.reports-page .chart-container {
+    position: relative;
+    height: 340px;
+    width: 100%;
+}
+
+/* Reports table */
+
+.reports-page .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.reports-page .report-table th,
+.reports-page .report-table td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.reports-page .report-table th {
+    background: var(--primary);
+    color: white;
+}
+
+/* Payment status */
+
+.reports-page .payment-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.reports-page .payment-status.successful {
+    background: #e1f4e7;
+    color: #277a45;
+}
+
+.reports-page .payment-status.pending {
+    background: #fff2d6;
+    color: #9a6500;
+}
+
+.reports-page .payment-status.failed {
+    background: #fde5e5;
+    color: #b33a3a;
+}
+
+.reports-page .payment-status.refunded {
+    background: #e0e9ff;
+    color: #315a9a;
+}
+
+.reports-page .empty-message {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+
+/* ==================================================
+   10. RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 600px) {
+
+    /* Shared admin layout */
+
+    .admin-container {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .admin-header {
+        padding: 20px;
+    }
+
+    .admin-header h1 {
+        font-size: 24px;
+    }
+
+    .admin-nav {
+        flex-direction: column;
+    }
+
+    .admin-link {
+        text-align: center;
+    }
+
+    /* Dashboard */
+
+    .orders-section {
+        padding: 15px;
+    }
+
+    /* Products */
+
+    .products-page .admin-header,
+    .products-page .product-form,
+    .products-page .products-section {
+        padding: 18px;
+    }
+
+    .products-page .admin-nav a {
+        text-align: center;
+    }
+
+    /* Orders */
+
+    .orders-page .page-header,
+    .orders-page .order-card {
+        padding: 18px;
+    }
+
+    .orders-page .admin-nav a {
+        text-align: center;
+    }
+
+    .orders-page .update-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .orders-page .update-form select,
+    .orders-page .update-form button {
+        width: 100%;
+    }
+
+    /* Customers */
+
+    .customers-page {
+        margin-top: 20px;
+        padding: 0 12px;
+    }
+
+    .customers-page .summary-card,
+    .customers-page .table-card {
+        padding: 16px;
+    }
+
+    /* Categories */
+
+    .categories-page .category-form-card,
+    .categories-page .category-table-card {
+        padding: 16px;
+    }
+
+    /* Reports */
+
+    .reports-page {
+        padding: 12px;
+        margin: 15px auto;
+    }
+
+    .reports-page .reports-header,
+    .reports-page .report-card {
+        padding: 18px;
+    }
+
+    .reports-page .admin-nav a {
+        text-align: center;
+    }
+
+    .reports-page .chart-container {
+        height: 280px;
+    }
+}

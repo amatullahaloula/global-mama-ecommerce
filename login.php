@@ -84,30 +84,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Login | Global Mamas</title>
 
     <link rel="stylesheet" href="assets/css/login.css">
-
-    <style>
-        .success-message {
-            background: #eaf7ec;
-            color: #24733a;
-            border: 1px solid #c4e4cc;
-            padding: 12px 15px;
-            border-radius: 7px;
-            margin: 15px 0;
-            text-align: center;
-            font-size: 14px;
-        }
-
-        .error-message {
-            background: #fff0f0;
-            color: #c62828;
-            border: 1px solid #f0caca;
-            padding: 12px 15px;
-            border-radius: 7px;
-            margin: 15px 0;
-            text-align: center;
-            font-size: 14px;
-        }
-    </style>
 </head>
 
 <body>
